@@ -1,28 +1,24 @@
-/* eslint-disable linebreak-style */
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-// https://vitejs.dev/config/
-export default defineConfig(async () => ({
+// https://v2.tauri.app/start/frontend/vite/
+export default defineConfig({
   plugins: [react()],
-
-  // Vite options tailored for Tauri development and only applied in `tauri dev` or `tauri build`
-  // prevent vite from obscuring rust errors
+  // keep Rust errors visible
   clearScreen: false,
-  // tauri expects a fixed port, fail if that port is not available
+  // Tauri expects this exact port
   server: {
     port: 3000,
     strictPort: true,
+    watch: { ignored: ['**/src-tauri/**'] },
   },
-  // to make use of `TAURI_DEBUG` and other env variables
-  // https://tauri.studio/v1/api/config#buildconfig.beforedevcommand
-  envPrefix: ['VITE_', 'TAURI_'],
+  envPrefix: ['VITE_', 'TAURI_ENV_*'],
   build: {
-    // Tauri supports es2021
-    target: process.env.TAURI_PLATFORM == 'windows' ? 'chrome105' : 'safari13',
-    // don't minify for debug builds
-    minify: !process.env.TAURI_DEBUG ? 'esbuild' : false,
-    // produce sourcemaps for debug builds
-    sourcemap: !!process.env.TAURI_DEBUG,
+    target:
+      process.env.TAURI_ENV_PLATFORM === 'windows' ? 'chrome111' : 'safari16.4',
+    minify: !process.env.TAURI_ENV_DEBUG,
+    sourcemap: !!process.env.TAURI_ENV_DEBUG,
+    // everything is loaded from disk, splitting would gain nothing
+    chunkSizeWarningLimit: 1500,
   },
-}));
+});
