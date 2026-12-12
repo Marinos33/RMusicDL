@@ -44,6 +44,12 @@ yarn tauri build   # create the installers
 cd src-tauri && cargo test
 ```
 
+### Release
+
+1. Set the new version in `package.json`, `src-tauri/tauri.conf.json` and `src-tauri/Cargo.toml`, then merge it into `main`.
+2. Tag that commit and push the tag: `git tag v3.0.0`, then `git push origin v3.0.0`.
+3. The [Release workflow](.github/workflows/release.yml) builds the installers and creates a draft release. Check it, then publish it on GitHub.
+
 ## Contribution
 
 Any help is appreciated.
