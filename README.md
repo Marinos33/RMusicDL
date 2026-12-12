@@ -6,26 +6,19 @@ A desktop application that allows you to save your favorite playlists online and
 
 ## How it works
 
-This is the main screen where you can view and manage your saved playlists.
-![ALT](doc/images/Tuto/img1.png)
+This is the main screen. Each playlist is a spine in the rack: the band on the left shows the audio format (yellow for lossless formats, purple for compressed ones).
+![The list of saved playlists](doc/images/Tuto/main.png)
 
-By clicking on the plus icon at the top left, you can add a playlist.
-![ALT](doc/images/Tuto/img2.png)
+Click **Add playlist** and paste the link of a YouTube playlist. Once the playlist is found, choose the folder and the format, then confirm.
+![Adding a playlist](doc/images/Tuto/add.png)
 
-After clicking on the plus icon, a dialog window will open. Here you can copy and paste the URL of the playlist and the software will try to collect the information about it.
-![ALT](doc/images/Tuto/img6.png)
+Click **Download** to get the music. The spine shows which track is being downloaded. Download the playlist again later to get only the new tracks. If something goes wrong, the reason is displayed on the spine.
+![A download in progress](doc/images/Tuto/download.png)
 
-Once the playlist information has been obtained, you will see this information and be able to choose where to download the content and in what format. Click submit to confirm and add the playlist to the main screen.
-![ALT](doc/images/Tuto/img7.png)
+The gear opens the settings of a playlist, where you can change its folder and format.
+![Editing a playlist](doc/images/Tuto/edit.png)
 
-By clicking on a playlist in the grid, you will see a sidebar on the right which allows you to change the configuration of the playlist, i.e. the download path and the content format.
-![ALT](doc/images/Tuto/img5.png)
-
-If you check the box on the left of the screen for at least one playlist, then click the trash icon at the top of the screen. You will delete the playlists for which the box has been checked.
-![ALT](doc/images/Tuto/img4.png)
-
-Click on the icon to the right of the playlist to start downloading. During the download, the icon will change to indicating the loading, and when the downloading is finish, it will return to its original form.
-![ALT](doc/images/Tuto/img3.png)
+The bin removes a playlist from the app, the music already downloaded stays on your disk. Check several playlists to download or remove them together.
 
 ## Purpose
 
@@ -35,10 +28,21 @@ This app was designed to download playlists from Youtube. Nontheless, it can tec
 
 If you find any bugs or have any request about an enhancement for the software don't hesitate to add in the Issues tab and I will be glad to try to answer your request.
 
-Those are the things that could be improved:
+Good to know:
 
-- the first time you launch the app, it may take some minutes (5 - 10), this is because the app has to download FFMPEG and extract it.
-- Sometimes, the app has some difficulty to download large playlist. It will works in the end but you may have to retry the download multiple times.
+- the first launch may take a few minutes, because the app has to download FFmpeg.
+- YouTube is progressively requiring a JavaScript runtime. If downloads fail or the quality is low, install [Deno](https://deno.com) or [Node.js](https://nodejs.org).
+
+## Development
+
+You need Node.js, Yarn, Rust and the [Tauri 2 prerequisites](https://v2.tauri.app/start/prerequisites/).
+
+```sh
+yarn install
+yarn tauri dev     # run the app
+yarn tauri build   # create the installers
+cd src-tauri && cargo test
+```
 
 ## Contribution
 
